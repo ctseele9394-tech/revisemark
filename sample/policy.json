@@ -1,0 +1,14 @@
+{
+  "scope": {
+    "project": "Handbook",
+    "version": "rules1",
+    "revision": "E5",
+    "task": "T3",
+    "attempt": "A1"
+  },
+  "artifact": "guide.txt",
+  "checks": [
+    "spelling",
+    "layout"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "scope": {
+    "project": "Handbook",
+    "version": "rules1",
+    "revision": "E5",
+    "task": "T3",
+    "attempt": "A1"
+  },
+  "sha256": "12a5a9ba467908b0b9e9d1e6439e73558c82a08d3a89c53ce9c87d6ff5036005",
+  "checks": {
+    "spelling": "pass",
+    "layout": "pass"
+  },
+  "review": "confirmed"
+}

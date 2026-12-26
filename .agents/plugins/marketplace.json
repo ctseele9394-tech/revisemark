@@ -1,0 +1,20 @@
+{
+  "name": "project-lint-preview",
+  "plugins": [
+    {
+      "name": "project-lint",
+      "source": {
+        "source": "local",
+        "path": "./plugins/project-lint"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ],
+  "interface": {
+    "displayName": "Project Lint Preview"
+  }
+}

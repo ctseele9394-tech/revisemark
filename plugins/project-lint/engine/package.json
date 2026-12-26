@@ -1,0 +1,11 @@
+{
+  "name": "project-lint-local",
+  "version": "0.2.1",
+  "private": true,
+  "license": "MIT",
+  "type": "commonjs",
+  "main": "project-lint.cjs",
+  "engines": {
+    "node": ">=22"
+  }
+}

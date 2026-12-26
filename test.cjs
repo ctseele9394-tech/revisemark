@@ -1,0 +1,60 @@
+"use strict";
+const fs=require("node:fs"),os=require("node:os"),path=require("node:path");
+const assert=require("node:assert/strict");
+const tmp=fs.mkdtempSync(path.join(os.tmpdir(),"project-lint-"));
+process.env.PROJECT_LINT_HOME=path.join(tmp,"db");
+const {cli,hook}=require("./plugins/project-lint/lint.cjs");
+const engine=require("./plugins/project-lint/engine/project-lint.cjs");
+const root=path.join(tmp,"case");
+const other=path.join(tmp,"other");
+const file=name=>path.join(root,name);
+const run=cmd=>cli([cmd,root]);
+const event=(type,source,id="a",cwd=root)=>hook({cwd,session_id:id,hook_event_name:type,source,turn_id:"t"});
+const last=type=>run("status")[0].latest.find(r=>r.event===type);
+let count=0;
+function eq(actual,expected){assert.equal(actual,expected);count++}
+try{
+  fs.mkdirSync(root);fs.mkdirSync(other);
+  for(const name of ["policy.json","receipt.json","guide.txt"])fs.copyFileSync(path.join(__dirname,"sample",name),file(name));
+  const r=JSON.parse(fs.readFileSync(file("receipt.json"),"utf8"));
+  const write=x=>fs.writeFileSync(file("receipt.json"),JSON.stringify(x));
+  eq(engine.test(),96);eq(engine.testA().passed,115);
+  eq(run("check")[1],2);
+  eq(JSON.stringify(event("SessionStart","startup")),"{}");
+  eq(run("enable")[1],0);
+  assert.throws(()=>run("enable"));
+  eq(run("check")[0].status,"consistent_as_reported");
+  eq(run("check")[1],0);
+  eq(run("status")[0].latest.length,0);
+  eq(JSON.stringify(event("SessionStart","startup","b",other)),"{}");
+  eq(JSON.stringify(event("SessionStart","startup")),"{}");
+  eq(last("SessionStart").continuity,"new");
+  event("UserPromptSubmit");event("PostToolUse");event("Stop");
+  eq(run("status")[0].latest.length,4);
+  event("SessionStart","resume");eq(last("SessionStart").continuity,"same");
+  event("SessionStart","compact");eq(last("SessionStart").continuity,"same");
+  event("SessionStart","resume","z");eq(last("SessionStart").continuity,"unbound");
+  for(const field of Object.keys(r.scope)){
+    write({...r,scope:{...r.scope,[field]:"old"}});
+    eq(run("check")[0].issues[0],field);eq(run("check")[1],1);
+  }
+  write({...r,checks:{layout:"pass"}});eq(run("check")[0].status,"incomplete");
+  write({...r,review:"pending"});eq(run("check")[0].status,"incomplete");
+  write({...r,checks:{...r.checks,layout:"fail"}});eq(run("check")[0].status,"conflict");
+  write({...r,checks:{...r.checks,extra:"fail"}});eq(run("check")[0].status,"conflict");
+  fs.unlinkSync(file("receipt.json"));eq(run("check")[0].status,"incomplete");
+  write(r);fs.writeFileSync(file("guide.txt"),"E6");
+  eq(run("check")[0].issues[0],"sha256");
+  eq(!!event("Stop").systemMessage,true);
+  eq(last("Stop").status,"conflict");
+  eq(run("disable")[1],0);
+  eq(JSON.stringify(event("Stop")),"{}");
+  run("enable");eq(run("status")[0].latest.length,0);
+  event("SessionStart","resume");eq(last("SessionStart").continuity,"changed");
+  fs.unlinkSync(file("guide.txt"));fs.symlinkSync(file("policy.json"),file("guide.txt"));
+  assert.throws(()=>run("check"));
+  event("Stop");eq(last("Stop").status,"invalid");
+  run("disable");fs.writeFileSync(file("policy.json"),JSON.stringify({scope:r.scope,artifact:"../outside",checks:["layout"]}));
+  assert.throws(()=>run("enable"));
+  console.log("OK · "+count+" assertions + 3 rejection cases · core 96 + 115 · simulated hooks only");
+}finally{fs.rmSync(tmp,{recursive:true,force:true})}

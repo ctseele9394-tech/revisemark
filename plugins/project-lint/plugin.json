@@ -1,0 +1,16 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "project-lint",
+  "version": "0.4.0-beta.3",
+  "description": "Get a local reminder when a draft changes. Require matching independent review evidence before delivery.",
+  "extensions": {
+    "com.openai": {
+      "hooks": "./hooks/hooks.json",
+      "interface": {
+        "displayName": "Project Lint",
+        "shortDescription": "Track changes and check review evidence",
+        "longDescription": "Monitor one local artifact per workspace. Get reminders in Codex and check independent receipts with the optional CLI gate."
+      }
+    }
+  }
+}

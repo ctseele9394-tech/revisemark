@@ -1,8 +1,10 @@
-# Project Lint · Public Beta 3 R2
+# ReviseMark · Public Beta 3 R2
 
-[中文](README.md) · Plugin 0.4.0-beta.3 · R2 documentation revision RC3
+[中文](README.md) · Plugin 0.4.0-beta.3 · Brand update based on RC3
 
-When Codex changes a reviewed file, Project Lint reminds it to keep the requested edits and flag the new draft for review. Track one file per trusted directory. For delivery decisions, see [Independent review](REVIEW.en.md). The plugin does not assess content quality.
+When Codex changes a reviewed file, ReviseMark reminds it to keep the requested edits and flag the new draft for review. Track one file per trusted directory. For delivery decisions, see [Independent review](REVIEW.en.md). The plugin does not assess content quality.
+
+**Formerly Project Lint.** The marketplace now displays ReviseMark Preview. Keep using `project-lint@project-lint-preview`. The plugin UI, reminders and sample still say Project Lint. Existing installs need no reinstall or new permissions. Keep the original directory and profile, and uninstall from the same checkout you installed from.
 
 ## Compatibility
 
@@ -10,7 +12,7 @@ When Codex changes a reviewed file, Project Lint reminds it to keep the requeste
 - **Verified first use** ran on an Apple Silicon Mac mini with macOS 26.7.3 and Codex CLI `0.180.0-alpha.5.1` bundled with ChatGPT. Two fresh, isolated profiles each started once with plain `codex`. One had no plugin. In the other, the user-approved hooks delivered a reminder during one Chinese-language editing trial. The model returned the correct pending-review verdict and challenge code. Uninstall preserved the host UI settings in the configuration.
 - **Coverage limits** — We did not test the English exercise, existing profiles, other CLI versions, Linux, long-term reliability or recovery after compaction in this trial. Windows, cloud orchestration and everyday profiles are outside the supported scope. Use hooks only in an isolated local test profile.
 
-RC3 keeps all executables and hook definitions from the tested RC2 package. Only the two READMEs and checksums changed. The plugin version is unchanged. Identify the revision by Git commit or release digest. Keep the complete tree, including the hidden `.agents` directory, and keep revisions separate.
+On GitHub, choose **Code → Download ZIP** and extract the entire archive, or clone the repository. Open the root containing `verify.cjs` and the hidden `.agents` directory. All eight plugin files match RC3, including the executables and hook definitions tested in RC2. Identify each revision by Git commit and keep checkouts separate.
 
 ## Manual checks without installing a plugin
 

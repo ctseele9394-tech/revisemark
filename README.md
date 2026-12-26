@@ -1,8 +1,10 @@
-# Project Lint · Public Beta 3 R2
+# ReviseMark · Public Beta 3 R2
 
-[English](README.en.md) · 插件 0.4.0-beta.3 · R2 文档修订版 RC3
+[English](README.en.md) · 插件 0.4.0-beta.3 · 基于 RC3 的品牌更新
 
-Codex 改动已审核的文件后，Project Lint 会提醒它保留改动，并说明新稿仍需复核。每个可信目录跟踪一份文件。要把独立审核结果用于交付，请看[独立验收](REVIEW.zh.md)。插件不评判内容质量。
+Codex 改动已审核的文件后，ReviseMark 会提醒它保留改动，并说明新稿仍需复核。每个可信目录跟踪一份文件。要把独立审核结果用于交付，请看[独立验收](REVIEW.zh.md)。插件不评判内容质量。
+
+**原名 Project Lint。** 来源显示名改为 ReviseMark Preview。安装命令仍用 `project-lint@project-lint-preview`，插件界面、提示和样例中仍会看到 Project Lint。已有安装无需重装或重新授权。请保留原目录和配置，卸载时使用安装时的那份源码。
 
 ## 兼容范围
 
@@ -10,7 +12,7 @@ Codex 改动已审核的文件后，Project Lint 会提醒它保留改动，并�
 - **已验证的首次使用路径**　在 Apple Silicon Mac mini、macOS 26.7.3、ChatGPT 内置 Codex CLI `0.180.0-alpha.5.1` 上，使用普通 `codex` 入口和全新隔离配置。无插件对照与安装组各完成一次交互启动。安装组逐项授权后完成一次中文改稿练习，模型返回正确的“待复核”和随机码。卸载后，该测试配置中只留下宿主界面设置。
 - **验证边界**　本次没有验证英文练习、已有配置、其他 CLI 版本、Linux、长期稳定性或压缩恢复。Windows、云端编排和日用配置不在支持范围。只在独立的本地测试配置中试用 Hook。
 
-此版沿用 RC2 已测的全部可执行文件和 Hook 定义，仅修订中英文入门说明与校验清单。插件版本号未变，请按 Git 提交或发布包摘要识别版本。保留完整目录及隐藏的 `.agents`，不同版本不要混用。
+从 GitHub 的 **Code → Download ZIP** 下载并完整解压，或克隆仓库。进入含 `verify.cjs` 和隐藏目录 `.agents` 的根目录。插件的八个文件与 RC3 完全一致，沿用 RC2 已测的可执行文件和 Hook 定义。请按 Git 提交区分版本，不要混用目录。
 
 ## 先用手动检查（不安装插件）
 
